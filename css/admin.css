@@ -1,0 +1,120 @@
+/* =========================================
+   MÓDULO DE ADMINISTRAÇÃO
+   ========================================= */
+.admin-container {
+    max-width: 900px; /* Mais estreito para formulários ficarem melhores */
+}
+
+.admin-section {
+    background: var(--panel-bg);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--terminal-green);
+    margin-bottom: 20px;
+    display: none; /* Esconde todas as seções por padrão */
+}
+
+/* Mostra a seção ativa */
+.admin-section.active {
+    display: block;
+}
+
+.admin-section h2 {
+    color: var(--terminal-green);
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--steel-gray);
+    font-size: 0.9rem;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--border-color);
+    color: #fff;
+    padding: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--terminal-green);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-submit {
+    background: #000;
+    color: var(--terminal-green);
+    border: 1px solid var(--terminal-green);
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+}
+
+.btn-submit:hover {
+    background: var(--terminal-green);
+    color: #000;
+}
+
+/* Lista de itens cadastrados */
+.admin-list-container {
+    margin-top: 40px;
+    border-top: 2px solid #333;
+    padding-top: 20px;
+}
+
+.admin-list-item {
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-list-item-info strong {
+    color: #d1d5db;
+    display: block;
+    font-size: 1.1rem;
+}
+
+.admin-list-item-info span {
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+}
+
+.admin-list-actions button {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-left: 5px;
+    transition: background 0.2s;
+}
+
+.admin-list-actions .btn-edit:hover { background: var(--terminal-green); color: #000; }
+.admin-list-actions .btn-delete:hover { background: var(--blood-red); color: #fff; }

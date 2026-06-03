@@ -1,0 +1,150 @@
+/* =========================================
+   MÓDULO DE PODERES E ARMAS
+   ========================================= */
+.powers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.power-section-title {
+    font-size: 1.8rem;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* Título de Demônios */
+.title-demons {
+    color: var(--blood-red);
+    border-bottom: 2px solid var(--blood-red);
+}
+
+/* Título de Lâminas */
+.title-blades {
+    color: #00e5ff; /* Ciano mágico/metálico */
+    border-bottom: 2px solid #00e5ff;
+}
+
+.power-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.power-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo para Contratos Demoníacos */
+.card-demon {
+    border-left: 5px solid var(--blood-red);
+}
+
+.card-demon .power-name { color: var(--blood-red); }
+.card-demon .power-badge { background: rgba(218, 0, 0, 0.15); color: var(--blood-red); border: 1px solid var(--blood-red); }
+
+/* Estilo para Lâminas Encantadas */
+.card-blade {
+    border-left: 5px solid #00e5ff;
+}
+
+.card-blade .power-name { color: #00e5ff; }
+.card-blade .power-badge { background: rgba(0, 229, 255, 0.15); color: #00e5ff; border: 1px solid #00e5ff; }
+
+.power-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 10px;
+}
+
+.power-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.power-badge {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.power-info {
+    margin-bottom: 15px;
+}
+
+.power-info label {
+    display: block;
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.power-info p {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Destaque para o Custo/Sacrifício */
+.power-cost-box {
+    background: #000;
+    border: 1px dotted var(--steel-gray);
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.card-demon .power-cost-box { border-color: var(--blood-red); }
+.card-blade .power-cost-box { border-color: #00e5ff; }
+
+.power-cost-box label {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Título de Armamentos Assassinos (Sakamoto Days) */
+.title-assassins {
+    color: #ffaa00; /* Amarelo Tático/Laranja */
+    border-bottom: 2px solid #ffaa00;
+}
+
+/* Estilo para Armamentos Assassinos */
+.card-assassin {
+    border-left: 5px solid #ffaa00;
+}
+
+.card-assassin .power-name { color: #ffaa00; }
+.card-assassin .power-badge { 
+    background: rgba(255, 170, 0, 0.15); 
+    color: #ffaa00; 
+    border: 1px solid #ffaa00; 
+}
+.card-assassin .power-cost-box { border-color: #ffaa00; }
+
+/* Título de Feitiçaria e Entidades */
+.title-sorcery {
+    color: #9d00ff; /* Roxo Neon / Ametista */
+    border-bottom: 2px solid #9d00ff;
+}
+
+/* Estilo para Feitiçarias Especiais */
+.card-sorcery {
+    border-left: 5px solid #9d00ff;
+}
+
+.card-sorcery .power-name { color: #9d00ff; }
+.card-sorcery .power-badge { 
+    background: rgba(157, 0, 255, 0.15); 
+    color: #9d00ff; 
+    border: 1px solid #9d00ff; 
+}
+.card-sorcery .power-cost-box { border-color: #9d00ff; }

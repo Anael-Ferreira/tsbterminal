@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSB - Controle Administrativo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css"> </head>
+<body class="admin-mode">
+    <div class="scanline"></div>
+    <header class="top-bar admin-bar">
+        <div class="logo">
+            <h1>TSB // <span>PROTOCOLO ADMIN</span></h1>
+        </div>
+        <nav class="main-nav">
+            <button onclick="showAdminSection('char-admin')">GERENCIAR PERSONAGENS</button>
+            <button onclick="showAdminSection('faction-admin')">GERENCIAR FACÇÕES</button>
+            <a href="index.html" class="btn-return">[ VOLTAR AO DATABOOK ]</a>
+        </nav>
+    </header>
+
+    <main class="container admin-container">
+        
+        <section id="char-admin" class="admin-section active">
+            <h2>CADASTRAR NOVO ALVO/PERSONAGEM</h2>
+            <form id="form-character">
+                <input type="hidden" id="char-id">
+                <div class="form-group">
+                    <label>NOME DE REGISTRO:</label>
+                    <input type="text" id="char-name" required placeholder="Ex: Fujiwara no Reiza">
+                </div>
+
+                <div class="form-group">
+                    <label>URL DA FOTO (Link da imagem):</label>
+                    <input type="text" id="char-image" placeholder="Ex: https://imgur.com/... ou img/foto.png">
+                </div>
+                <div class="form-group">
+                    <label>ORGANIZAÇÃO/FACÇÃO:</label>
+                    <input type="text" id="char-org" placeholder="Ex: Clã Fujiwara">
+                </div>
+<div class="form-group">
+                    <label>HABILIDADES (Contratos/Técnicas):</label>
+                    <input type="text" id="char-skills" placeholder="Ex: Proclamação das 22 Vias">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>VITALIDADE (VIT %):</label>
+                        <input type="number" id="char-vit" min="0" max="100" placeholder="Ex: 100">
+                    </div>
+                    <div class="form-group">
+                        <label>ENERGIA / GEN'RYOKU (ENG %):</label>
+                        <input type="number" id="char-eng" min="0" max="100" placeholder="Ex: 100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>STATUS:</label>
+                    <select id="char-status">
+                        <option value="Ativo">ATIVO</option>
+                        <option value="Desaparecido">DESAPARECIDO</option>
+                        <option value="Eliminado">ELIMINADO</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">GRAVAR ALVO NO BANCO</button>
+            </form>
+
+            <div class="admin-list-container" id="admin-char-list">
+                </div>
+        </section>
+
+        <section id="faction-admin" class="admin-section">
+            <h2>CADASTRAR NOVA FACÇÃO/ORGANIZAÇÃO</h2>
+            <form id="form-faction">
+                <input type="hidden" id="fac-id">
+                <div class="form-group">
+                    <label>NOME DA ORGANIZAÇÃO:</label>
+                    <input type="text" id="fac-name" required placeholder="Ex: Máfia Portuária de Aço">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>TIPO DE GRUPO:</label>
+                        <input type="text" id="fac-type" placeholder="Ex: Yakuza, Divisão do Governo, Culto...">
+                    </div>
+                    <div class="form-group">
+                        <label>LÍDER / COMANDANTE:</label>
+                        <input type="text" id="fac-leader" placeholder="Nome do líder atual">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>ÁREA DE ATUAÇÃO:</label>
+                        <input type="text" id="fac-area" placeholder="Ex: Kyushu, Kanto, Nacional...">
+                    </div>
+                    <div class="form-group">
+                        <label>STATUS:</label>
+                        <select id="fac-status">
+                            <option value="Ativa">ATIVA</option>
+                            <option value="Desmantelada">DESMANTELADA</option>
+                            <option value="Destruída">DESTRUÍDA</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ALIADOS (Separe por vírgula):</label>
+                    <input type="text" id="fac-allies" placeholder="Ex: Sindicato dos Armeiros, Clã Fujiwara">
+                </div>
+                <div class="form-group">
+                    <label>INIMIGOS (Separe por vírgula):</label>
+                    <input type="text" id="fac-enemies" placeholder="Ex: Segurança Pública, Facção Pós-Guerra">
+                </div>
+                <div class="form-group">
+                    <label>HISTÓRICO E OBJETIVOS (LORE):</label>
+                    <textarea id="fac-lore" placeholder="Descreva a história, as regras e os objetivos da organização..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">GRAVAR FACÇÃO NO BANCO</button>
+            </form>
+
+            <div class="admin-list-container" id="admin-fac-list">
+                </div>
+        </section>
+
+    </main>
+
+    <script src="js/db.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

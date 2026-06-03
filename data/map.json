@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hokkaido",
+    "name": "Hokkaido (Setor Norte)",
+    "org": "Kamunabi (Divisão de Fronteira)",
+    "leader": "Capitão Asano",
+    "status": "Perímetro Vigilante",
+    "conflict": "Baixo",
+    "info": "Baixa atividade de feitiçaria registrada nas áreas urbanas. O local atua como base secundária de treinamento de esquadrões táticos da Kamunabi e monitoramento de anomalias marítimas."
+  },
+  {
+    "id": "tohoku",
+    "name": "Tohoku (Setor 02)",
+    "org": "Clã Soga (Feitiçaria Ancestral)",
+    "leader": "Anciãos do Conselho Soga",
+    "status": "Autonomia Arcana Declarada",
+    "conflict": "Alto",
+    "info": "O Clã Soga governa a região sob leis arcanas próprias e recusa subordinação direta à Kamunabi ou à Segurança Pública. Leituras de satélite indicam flutuações severas de Gen'ryoku em locais de santuários antigos."
+  },
+  {
+    "id": "kanto",
+    "name": "Kanto (Distrito de Tóquio)",
+    "org": "Comissão de Segurança Pública / A Ordem",
+    "leader": "Gabinete Central / Diretoria JAA",
+    "status": "Guerra Urbana Absoluta",
+    "conflict": "Extremo",
+    "info": "Zona de colapso iminente. O Grupo do X iniciou atentados terroristas abertos contra sedes corporativas da JAA. Simultaneamente, a proliferação de Demônios de Nível Especial atingiu o ápice histórico após a quebra de sigilo da tragédia das Yotos."
+  },
+  {
+    "id": "chubu",
+    "name": "Chubu (Setor Central)",
+    "org": "Caçadores Independentes / Mercenários",
+    "leader": "Descentralizado",
+    "status": "Rota de Tráfico e Contrabando",
+    "conflict": "Alto",
+    "info": "As regiões montanhosas de Chubu tornaram-se refúgio para ferreiros renegados e desertores arcanos. Operações secretas ocorrem para o refino clandestino de minério Datenseki puro roubado dos estoques do governo."
+  },
+  {
+    "id": "kansai",
+    "name": "Kansai (Distrito de Kyoto / Osaka)",
+    "org": "Clã Sazanami (Yakuza Arcana) / Tou",
+    "leader": "Kyora Sazanami",
+    "status": "Operação Clandestina Autorizada",
+    "conflict": "Crítico",
+    "info": "Setor financeiro dominado pelo comércio ilegal do submundo. É a sede do Leilão Rakuzaichi. Divisões da Kamunabi que tentaram quebrar o perímetro foram sumariamente executadas pela divisão tática de elite 'Tou'."
+  },
+  {
+    "id": "chugoku",
+    "name": "Chugoku (Setor Oeste)",
+    "org": "JAA (Filiais de Logística)",
+    "leader": "Gerentes de Célula de Extermínio",
+    "status": "Operação Comercial Estável",
+    "conflict": "Baixo",
+    "info": "Zonas industriais controladas por empresas de fachada da Associação Japonesa de Assassinos. Atua principalmente como uma engrenagem logística blindada para o transporte de armamentos modulares e ferramentas de execução."
+  },
+  {
+    "id": "shikoku",
+    "name": "Shikoku (Zonas de Selamento)",
+    "org": "Clã Kyonagi (Guardiões Místicos)",
+    "leader": "Líder de Linhagem Kyonagi",
+    "status": "Confinamento Espiritual Estrito",
+    "conflict": "Médio",
+    "info": "A ilha inteira atua como um repositório isolado de relíquias malditas de nível apocalíptico. Os feiticeiros do Clã Kyonagi mantêm os selos estáveis, mas relatam interferências eletromagnéticas severas causadas por feitiçaria externa de origem desconhecida."
+  },
+  {
+    "id": "kyushu",
+    "name": "Kyushu (Frente do Sul)",
+    "org": "Clã Mikaboshi (Extermínio Destrutivo)",
+    "leader": "Capitães Mikaboshi",
+    "status": "Contenção de Demônios Primordiais",
+    "conflict": "Alto",
+    "info": "Zonas sob constante ataque de demônios errantes de Grau Primordial. O Clã Mikaboshi responde com força militar arcaica absoluta, preferindo arrasar quarteirões inteiros a permitir a contaminação ou vazamento de dados táticos para civis."
+  }
+]

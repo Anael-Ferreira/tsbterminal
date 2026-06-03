@@ -1,0 +1,334 @@
+/* =========================================
+   MÓDULO DE PERSONAGENS (ALVOS REGISTRADOS)
+   ========================================= */
+.characters-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* 1. O Card principal precisa ser flexível e ter altura definida */
+.char-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    display: flex;         /* Faz o lado a lado funcionar */
+    flex-direction: row;   /* Foto na esquerda, Info na direita */
+    align-items: stretch;  /* FORÇA o card a ter a altura total do grid */
+    position: relative;
+    overflow: hidden;
+    height: 100%;          /* Garante altura total */
+}
+
+.char-card:hover {
+    border-color: var(--steel-gray);
+}
+
+/* Status de Cor (Ativo, Eliminado, Desaparecido) */
+.char-card.status-ativo { border-bottom: 3px solid var(--terminal-green); }
+.char-card.status-eliminado { border-bottom: 3px solid var(--blood-red); filter: grayscale(80%); }
+.char-card.status-desaparecido { border-bottom: 3px solid #ffcc00; }
+
+.char-photo-container {
+    width: 140px;
+    min-width: 140px;
+    background: #000;
+    border-right: 1px solid var(--border-color);
+    position: relative;
+}
+
+.char-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center; /* Foca no topo da imagem, onde está o rosto */
+    opacity: 0.85;
+    transition: opacity 0.3s;
+}
+
+.char-card:hover .char-photo {
+    opacity: 1;
+}
+
+/* Efeito de Scanline em cima da foto */
+.char-photo-container::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(10, 10, 12, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+/* 2. O lado direito (Texto + Barras) precisa preencher o espaço */
+.char-info {
+    padding: 15px;
+    flex: 1;               /* Ocupa o restante do espaço */
+    display: flex;         /* Permite usar o margin-top: auto */
+    flex-direction: column; /* Organiza em coluna (Texto em cima, Barras embaixo) */
+    height: 100%;          /* FORÇA o container a ter a altura total do card */
+}
+
+/* 3. A barra tática agora vai grudar no rodapé automaticamente */
+.tactical-bars {
+    margin-top: auto;      /* Empurra as barras para o final do container .char-info */
+    border-top: 1px dashed var(--border-color);
+    padding-top: 10px;
+}
+
+.char-name {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.char-org {
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    border: 1px solid var(--border-color);
+    padding: 2px 6px;
+}
+
+.char-data-group {
+    margin-bottom: 10px;
+}
+
+.char-data-group label {
+    display: block;
+    color: var(--steel-gray);
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.char-data-group p {
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+/* Barras Táticas Decorativas (HP/EP) */
+.tactical-bars {
+    margin-top: 15px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 10px;
+}
+
+.stat-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--steel-gray);
+    width: 30px;
+}
+
+.stat-track {
+    flex: 1;
+    height: 4px;
+    background: #000;
+    margin-left: 5px;
+    position: relative;
+}
+
+.stat-fill {
+    height: 100%; /* Isso faz a cor preencher a barra! */
+}
+
+.stat-fill.hp { background: var(--blood-red); }
+.stat-fill.ep { background: #00e5ff; }
+
+/* =========================================
+   PAINEL DE FILTROS TÁTICOS
+   ========================================= */
+.filter-bar {
+    margin: 20px 0;
+    display: flex;
+    gap: 20px;
+    background: var(--panel-bg);
+    padding: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.filter-group label {
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.filter-group select {
+    padding: 10px;
+    background: #000;
+    color: var(--terminal-green);
+    border: 1px solid var(--terminal-green);
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não quebre o tamanho */
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 768px) {
+    .filter-bar {
+        flex-direction: column; /* Coloca um filtro embaixo do outro */
+        gap: 15px;
+    }
+}
+
+/* =========================================
+   ESTRUTURA CARD 3D (CORRIGIDA E ALINHADA)
+   ========================================= */
+.char-card-3d {
+    background-color: transparent;
+    width: 100%;
+    height: 350px; /* Altura fixa essencial para o 3D funcionar parelho */
+    perspective: 1000px; 
+    cursor: pointer;
+}
+
+.char-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Quando o card recebe o clique, ele gira */
+.char-card-3d.flipped .char-card-inner {
+    transform: rotateY(180deg);
+}
+
+.char-card-front, .char-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden; 
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+/* --- A MÁGICA DO ALINHAMENTO ACONTECE AQUI --- */
+.char-card-front {
+    display: flex;
+    flex-direction: row; /* Força lado a lado */
+    align-items: stretch; /* Estica ambos os lados para a altura total (350px) */
+    padding: 0; /* Remove padding global para a foto colar na borda */
+}
+
+.char-photo-container {
+    width: 150px;
+    flex-shrink: 0;
+    background: #000;
+    border-right: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.char-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center; /* Evita cortar a cabeça */
+    opacity: 0.85;
+    transition: opacity 0.3s;
+}
+
+.char-card-3d:hover .char-photo {
+    opacity: 1;
+}
+
+/* O Lado Direito do Card */
+.char-info {
+    padding: 15px;
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; /* Organiza em coluna vertical */
+}
+
+/* O empurrão mágico */
+.tactical-bars {
+    margin-top: auto; /* Agora vai funcionar porque o pai tem height: 100% vindo do align-items: stretch */
+    border-top: 1px dashed var(--border-color);
+    padding-top: 10px;
+}
+/* --------------------------------------------- */
+
+/* CONFIGURAÇÃO DO VERSO DO CARTÃO */
+.char-card-back {
+    transform: rotateY(180deg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #050508;
+    border: 1px solid var(--terminal-green);
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.1);
+}
+
+.matrix-header {
+    font-size: 0.7rem;
+    color: var(--steel-gray);
+    letter-spacing: 2px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.rpg-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.rpg-stat-box {
+    background: #000;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rpg-stat-name {
+    font-size: 0.8rem;
+    color: var(--terminal-green);
+    font-weight: bold;
+}
+
+.rpg-stat-value {
+    font-size: 1.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: #fff;
+    margin-top: 5px;
+}
+
+.radar-footer {
+    font-size: 0.65rem;
+    color: var(--blood-red);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .char-card-3d { height: 480px; } /* Ajuste a altura fixa para celular se precisar */
+    .char-card-front { flex-direction: column; }
+    .char-photo-container { width: 100%; height: 200px; border-right: none; border-bottom: 1px solid var(--border-color); }
+    .rpg-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}

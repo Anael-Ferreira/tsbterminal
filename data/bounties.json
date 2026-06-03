@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bounty_kenji",
+    "target": "Kenji 'Pé-de-Cabra'",
+    "status": "Ativo",
+    "reward": "¥ 250.000",
+    "condition": "Vivo ou Morto",
+    "issuer": "Segurança Pública (Setor Kanto)",
+    "details": "Feiticeiro de Grau 4. Utiliza ferramentas amaldiçoadas improvisadas para extorquir comerciantes civis. Alvo de baixa letalidade. Ideal para testes operacionais de novatos.",
+    "capturedBy": ""
+  },
+  {
+    "id": "bounty_akai",
+    "target": "Irmãos Akai",
+    "status": "Ativo",
+    "reward": "¥ 800.000",
+    "condition": "Apenas Mortos",
+    "issuer": "Diretoria JAA",
+    "details": "Dupla de assassinos expulsos do Clã Sazanami por insubordinação. Atuam como traficantes de espíritos de baixo nível em becos de Tóquio. Costumam lutar em dupla.",
+    "capturedBy": ""
+  },
+  {
+    "id": "bounty_coletor",
+    "target": "O Coletor de Ossos",
+    "status": "Ativo",
+    "reward": "¥ 1.500.000",
+    "condition": "Apenas Vivo",
+    "issuer": "Kamunabi (Divisão de Pesquisa)",
+    "details": "Saqueador de túmulos utilizando feitiçaria de necromancia primária. A Kamunabi exige o alvo VIVO para interrogatório sobre o mercado negro de Datenseki.",
+    "capturedBy": ""
+  },
+  {
+    "id": "bounty_gaku",
+    "target": "Gaku",
+    "status": "Ativo",
+    "reward": "¥ 800.000.000",
+    "condition": "Vivo ou Morto",
+    "issuer": "Divisão de Contenção ORDER",
+    "details": "Especialista em combate de alta intensidade. Conhecido pelo uso de armamento pesado restrito. Risco extremo.",
+    "capturedBy": ""
+  },
+  {
+    "id": "bounty_uzuki",
+    "target": "Uzuki (Slur)",
+    "status": "Ativo",
+    "reward": "¥ 5.000.000.000",
+    "condition": "Apenas Morto",
+    "issuer": "Diretoria Executiva da JAA",
+    "details": "Líder da facção rebelde do submundo. Responsável pelo assassinato em massa de mais de 40 executivos licenciados. Risco Apocalíptico.",
+    "capturedBy": ""
+  }
+]

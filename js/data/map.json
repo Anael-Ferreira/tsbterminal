@@ -1,0 +1,18 @@
+[
+  {
+    "id": "reg_tokyo",
+    "name": "Setor 01 - Área Metropolitana de Tóquio",
+    "danger": "Grau Especial",
+    "faction": "Comissão de Segurança Pública, A Ordem",
+    "status": "Guerra Urbana Velada",
+    "yotos": "Enten, Tobimune"
+  },
+  {
+    "id": "reg_kansai",
+    "name": "Setor 02 - Distrito de Kansai (Subterrâneo)",
+    "danger": "Grau 1",
+    "faction": "Clã Sazanami (Yakuza Arcana), Tou",
+    "status": "Sob Controle do Sindicato",
+    "yotos": "Nenhuma (Leilão Ativo)"
+  }
+]

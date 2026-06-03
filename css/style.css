@@ -1,0 +1,596 @@
+/* =========================================
+   SISTEMA OPERACIONAL TSB-OS v3.1
+   ESTILO PRINCIPAL E ALVOS REGISTRADOS
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg-color: #0a0a0c;
+    --text-main: #d1d5db;
+    --blood-red: #da0000;
+    --steel-gray: #4b5563;
+    --terminal-green: #00ff41;
+    --panel-bg: #111115;
+    --border-color: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   ESTÉTICA DO SISTEMA (CRT, GLITCH, SCROLL)
+   ========================================= */
+
+::selection {
+    background-color: var(--terminal-green);
+    color: #000;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+    border-left: 1px solid var(--steel-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--steel-gray); 
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--terminal-green);
+}
+
+/* Efeito de monitor antigo / CRT */
+body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 9998;
+    position: absolute;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0) 100%);
+    opacity: 0.1;
+    animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+.glitch-img {
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+    filter: grayscale(100%) contrast(150%);
+}
+
+@keyframes glitch-anim {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+    10% { clip-path: inset(50% 0 30% 0); transform: translate(2px, -2px); }
+    20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+    30% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+    40%, 100% { clip-path: inset(0% 0 0% 0); transform: translate(0); }
+}
+
+h2 {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid var(--terminal-green);
+    animation: typing 1s steps(30, end), blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; opacity: 0; }
+    to { width: 100%; opacity: 1; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--terminal-green); }
+}
+
+/* =========================================
+   NAVEGAÇÃO E HEADER
+   ========================================= */
+
+.top-bar {
+    border-bottom: 2px solid var(--blood-red);
+    padding: 20px;
+    background: #000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-bar { border-bottom: 2px solid var(--terminal-green); }
+
+.logo h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.logo span { color: var(--blood-red); }
+.admin-mode .logo span { color: var(--terminal-green); }
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--steel-gray);
+    margin-top: 5px;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.main-nav button, .main-nav a {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.main-nav button:hover, .main-nav a:hover {
+    background: var(--steel-gray);
+    border-color: #fff;
+}
+
+.btn-admin { color: var(--blood-red) !important; border-color: var(--blood-red) !important; }
+.btn-return { color: var(--terminal-green) !important; border-color: var(--terminal-green) !important; }
+
+/* =========================================
+   LAYOUT GERAL E MÓDULOS DE DADOS
+   ========================================= */
+
+.container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.dossier-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-tipo {
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Telas Auxiliares (Formulários e Grid) */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.data-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--blood-red);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.data-card h3 {
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.data-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    max-height: 300px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 50px;
+}
+
+/* =========================================
+   MÓDULO DE PERSONAGENS E ALVOS (CARDS 3D)
+   ========================================= */
+
+.characters-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.char-card-3d {
+    background-color: transparent;
+    width: 100%;
+    height: 420px; /* RESTAURADO PARA O TAMANHO ORIGINAL */
+    perspective: 1000px; 
+    cursor: pointer;
+}
+
+.char-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.char-card-3d.flipped .char-card-inner {
+    transform: rotateY(180deg);
+}
+
+.char-card-front, .char-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden; 
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   STATUS DE OPERAÇÃO (CORES DAS BORDAS)
+   ========================================= */
+.char-card-front.status-ativo { border-bottom: 4px solid var(--terminal-green); }
+.char-card-front.status-eliminado { border-bottom: 4px solid var(--blood-red); filter: grayscale(80%); }
+.char-card-front.status-desaparecido { border-bottom: 4px solid #ffcc00; }
+.char-card-front.status-capturado { border-bottom: 4px solid #b100ff; filter: contrast(70%) brightness(80%); } /* Deixa o prisioneiro mais escuro */
+
+/* FRENTE DO CARD (FOTO + INFORMAÇÃO) */
+.char-card-front {
+    display: flex;
+    flex-direction: row; 
+    align-items: stretch; 
+    padding: 0; 
+}
+
+/* Container da Foto */
+.char-photo-container {
+    width: 140px; /* RESTAURADO PARA O TAMANHO ORIGINAL */
+    min-width: 140px;
+    flex-shrink: 0;
+    background: #000;
+    border-right: 1px solid var(--border-color);
+    overflow: hidden;
+    position: relative;
+}
+
+/* =========================================
+   OVERRIDE DE EMERGÊNCIA: FOTOS
+   ========================================= */
+.char-photo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* FORÇA o preenchimento sem faixas pretas */
+    object-position: top center !important; /* FORÇA o foco no rosto do personagem */
+}
+.char-card-3d:hover .char-photo {
+    opacity: 1;
+}
+
+/* Efeito Scanline apenas na Foto do Alvo */
+.char-photo-container::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(10, 10, 12, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+/* Container de Texto e Barras Táticas */
+.char-info {
+    padding: 15px;
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.char-name {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Ajuste nos Badges das Organizações */
+.org-tags-container {
+    margin-bottom: 15px;
+}
+
+.org-badge {
+    font-size: 0.65rem;
+    background: #1a1a20;
+    color: var(--steel-gray);
+    padding: 2px 8px;
+    border: 1px solid var(--border-color);
+    margin-right: 8px;      
+    margin-bottom: 5px;
+    display: inline-block;  
+}
+
+.char-data-group {
+    margin-bottom: 10px;
+}
+
+.char-data-group label {
+    display: block;
+    color: var(--steel-gray);
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.char-data-group p {
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+/* BARRAS DE STATUS (ALINHADAS NO FUNDO) */
+.tactical-bars {
+    margin-top: auto; /* Mantém as barras cravadas no rodapé do card */
+    border-top: 1px dashed var(--border-color);
+    padding-top: 10px;
+}
+
+.stat-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--steel-gray);
+    width: 30px;
+}
+
+.stat-track {
+    flex: 1;
+    height: 4px;
+    background: #000;
+    margin-left: 5px;
+    position: relative;
+}
+
+.stat-fill {
+    height: 100%;
+}
+
+.stat-fill.hp { background: var(--blood-red); }
+.stat-fill.ep { background: #00e5ff; }
+
+/* VERSO DO CARD (STATS RPG) */
+.char-card-back {
+    transform: rotateY(180deg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #050508;
+    border: 1px solid var(--terminal-green);
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.1);
+}
+
+.matrix-header {
+    font-size: 0.7rem;
+    color: var(--steel-gray);
+    letter-spacing: 2px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.rpg-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.rpg-stat-box {
+    background: #000;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rpg-stat-name {
+    font-size: 0.8rem;
+    color: var(--terminal-green);
+    font-weight: bold;
+}
+
+.rpg-stat-value {
+    font-size: 1.8rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: #fff;
+    margin-top: 5px;
+}
+
+.radar-footer {
+    font-size: 0.65rem;
+    color: var(--blood-red);
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+/* =========================================
+   PAINEL DE FILTROS TÁTICOS
+   ========================================= */
+.filter-bar {
+    margin: 20px 0;
+    display: flex;
+    gap: 20px;
+    background: var(--panel-bg);
+    padding: 15px;
+    border: 1px solid var(--border-color);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.filter-group label {
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.filter-group select {
+    padding: 10px;
+    background: #000;
+    color: var(--terminal-green);
+    border: 1px solid var(--terminal-green);
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-bar button {
+    background: #111115;
+    color: var(--terminal-green);
+    border: 1px solid var(--terminal-green);
+    padding: 8px 15px;
+    cursor: pointer;
+    font-family: monospace;
+    transition: 0.3s;
+}
+
+.filter-bar button:hover {
+    background: var(--terminal-green);
+    color: #000;
+}
+
+/* =========================================
+   RESPONSIVIDADE GERAL (MOBILE)
+   ========================================= */
+
+@media (max-width: 768px) {
+    /* Ajustes Gerais */
+    h2 {
+        font-size: 1.3rem; 
+        white-space: normal; 
+        border-right: none; 
+        animation: none; 
+    }
+
+    .dashboard-header { flex-direction: column; }
+    .status-blinking { margin-top: 5px; display: inline-block; }
+    .filter-bar { flex-direction: column; gap: 15px; }
+
+    /* Ajustes Cards de Personagens para Mobile */
+    .char-card-3d { 
+        height: 500px; /* Altura fixa garantida para o modo retrato */
+    }
+    
+    .char-card-front { 
+        flex-direction: column; 
+    }
+    
+    .char-photo-container { 
+        width: 100%; 
+        height: 180px; /* Ajustado para deixar espaço para o texto e barras */
+        border-right: none; 
+        border-bottom: 1px solid var(--border-color); 
+    }
+    
+    .rpg-stats-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+/* =========================================
+   FIX: ESPAÇAMENTO DE PODERES E ARMAS
+   ========================================= */
+
+/* Supondo que a classe do cabeçalho seja .power-header ou .anomaly-header.
+   Se for diferente, basta trocar o nome da classe abaixo! */
+.power-header {
+    display: flex;
+    flex-wrap: wrap;       /* Permite que o selo desça de linha se faltar espaço */
+    align-items: center;
+    gap: 15px !important;  /* CRIA O ESPAÇAMENTO DE SEGURANÇA */
+}
+
+/* Força um respiro extra apenas no celular */
+@media (max-width: 768px) {
+    .power-header {
+        gap: 12px !important; 
+        flex-direction: column; /* No celular, joga o selo para baixo do nome */
+        align-items: flex-start; /* Alinha tudo à esquerda */
+    }
+    
+    /* Garante que o nome não fique grudado no selo quando empilhados */
+    .power-header h3 {
+        margin-bottom: 5px;
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "leilao_rakuzaichi": "<span style=\"color:#00e5ff\">[ CONEXÃO ESTABELECIDA ] - Acesso ao catálogo VIP do Leilão Rakuzaichi confirmado. Armazenamento subterrâneo em Kansai ativo. Transmissão de lances criptografada.</span>",
+    
+    "ordem_execucao_slur": "<span style=\"color:var(--blood-red); font-weight:bold;\">[ DIRETRIZ DE GRAU ESPECIAL ] - Diretoria Executiva da JAA emitiu ordem de extermínio prioritária contra Uzuki (Slur). Aproximação autorizada apenas para membros da ORDER.</span>",
+    
+    "yoto_magatsumi": "<span style=\"color:#ffcc00\">[ RASTREAMENTO DE ANOMALIA ] - Assinatura de Gen'ryoku da Lâmina Encantada Magatsumi registrada. Status do artefato: Empunhadura ativa por portador não autorizado.</span>",
+    
+    "projeto_shinuchi": "<span style=\"color:var(--steel-gray)\">[ ACESSO NEGADO ] - Os registros de forja da Lâmina Suprema (Shinuchi) requerem autorização de Nível 5 do Gabinete Nacional. Arquivo selado pela Kamunabi.</span>",
+    
+    "bounty_sakamoto": "<span style=\"color:#00ff41\">[ REDE JAA ] - Alvo: Taro Sakamoto (Ex-ORDER). Recompensa atualizada: 1.000.000.000 ¥. Status Operacional: Desaparecido/Aposentado.</span>",
+    
+    "fujiwara_no_reiza": "<span style=\"color:#b100ff; font-weight:bold; letter-spacing: 1px;\">[ ARQUIVO CONFIDENCIAL ] - Sujeito: Fujiwara no Reiza. Técnica Inata registrada: 'Proclamação das 22 Vias'. Nível de ameaça sob constante reavaliação. Contato visual deve ser reportado imediatamente.</span>",
+    
+    "protocolo_omega": "<span style=\"color:var(--blood-red); font-weight:bold; font-size:1.1rem; animation: blink 0.5s infinite;\">[ ALERTA DE DESTRUIÇÃO ] - Protocolo Ômega ativado. Expurgo total de dados em andamento. Evacue as instalações imediatamente.</span>"
+}

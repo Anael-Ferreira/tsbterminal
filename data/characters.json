@@ -1,0 +1,101 @@
+[
+  {
+    "id": "char_zaraki",
+    "name": "Zaraki Hishaku",
+    "image": "https://i.pinimg.com/736x/77/c5/e1/77c5e103956b176e6ecd4c84506e8bbb.jpg",
+    "organization": "Hishaku, Kamunabi",
+    "skills": "Kumeyuri, Meikai no Kiba, Koen",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "13", "INT": "7", "SAB": "8", "DES": "7", "CAR": "5", "CON": "10" }
+  },
+  {
+    "id": "char_natsuki",
+    "name": "Natsuki Rokuhira",
+    "image": "https://i.pinimg.com/736x/4a/08/7f/4a087f57cb904c145ca8d5b5efdea2e2.jpg",
+    "organization": "Clã Rokuhira, Desconhecido",
+    "skills": "Kuregumo, Raiku",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "13", "INT": "6", "SAB": "6", "DES": "10", "CAR": "6", "CON": "10" }
+  },
+  {
+    "id": "char_kishibe",
+    "name": "Kishibe",
+    "image": "https://i.pinimg.com/736x/95/0a/68/950a687b699c95ccf90b1041303db578.jpg",
+    "organization": "Comissão de Segurança Pública",
+    "skills": "Desconhecido",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "???", "INT": "???", "SAB": "???", "DES": "???", "CAR": "???", "CON": "???" }
+  },
+  {
+    "id": "char_quanxi",
+    "name": "Quanxi",
+    "image": "https://i.pinimg.com/1200x/25/bf/7d/25bf7d995c7cfac79ce6183cf60c3037.jpg",
+    "organization": "Comissão de Segurança Pública",
+    "skills": "Desconhecido",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "???", "INT": "???", "SAB": "???", "DES": "???", "CAR": "???", "CON": "???" }
+  },
+  {
+    "id": "char_sakamoto",
+    "name": "Sakamoto",
+    "image": "https://i.pinimg.com/736x/62/13/57/6213574dce636303b148e6ff697aa6f3.jpg",
+    "organization": "Caçadores Independentes, A Ordem (ORDER)",
+    "skills": "Desconhecido",
+    "status": "Desaparecido",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "???", "INT": "???", "SAB": "???", "DES": "???", "CAR": "???", "CON": "???" }
+  },
+  {
+    "id": "char_aki",
+    "name": "Aki Hayakawa",
+    "image": "https://i.pinimg.com/736x/b2/04/bb/b204bb7cbbd2289aa6669fd5c623a6d4.jpg",
+    "organization": "Comissão de Segurança Pública",
+    "skills": "Demônio da Raposa (Kon)",
+    "status": "Desaparecido",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "16", "INT": "15", "SAB": "18", "DES": "16", "CAR": "10", "CON": "15" }
+  },
+  {
+    "id": "char_hiyuki",
+    "name": "Hiyuki Kagari",
+    "image": "https://i.pinimg.com/736x/40/8f/58/408f587da6505149845ca7c9d4775d44.jpg",
+    "organization": "Kamunabi",
+    "skills": "Gasha no Enkotsu",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "16", "INT": "16", "SAB": "16", "DES": "16", "CAR": "10", "CON": "18" }
+  },
+  {
+    "id": "char_hikuhiro",
+    "name": "Hikuhiro",
+    "image": "https://i.pinimg.com/736x/97/9b/24/979b2439edb89cdac969c547a6e2217c.jpg",
+    "organization": "Hishaku",
+    "skills": "Ex-portador da Kumeyuri, Chizuru",
+    "status": "Eliminado",
+    "vit": 0,
+    "eng": 0,
+    "stats": { "FOR": "9", "INT": "11", "SAB": "16", "DES": "18", "CAR": "7", "CON": "14" }
+  },
+  {
+    "id": "char_himeno",
+    "name": "Himeno",
+    "image": "https://i.pinimg.com/736x/0b/2c/13/0b2c134f71d1f52ed583de1a1bac0c7f.jpg",
+    "organization": "Comissão de Segurança Pública",
+    "skills": "Desconhecido",
+    "status": "Ativo",
+    "vit": 100,
+    "eng": 100,
+    "stats": { "FOR": "???", "INT": "???", "SAB": "???", "DES": "???", "CAR": "???", "CON": "???" }
+  }
+]

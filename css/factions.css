@@ -1,0 +1,107 @@
+/* =========================================
+   MÓDULO DE FACÇÕES (DOSSIÊS)
+   ========================================= */
+.dossier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.dossier-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    position: relative;
+    padding: 0;
+}
+
+/* Faixa lateral de status */
+.dossier-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--steel-gray);
+}
+
+.dossier-card.status-ativa::before { background: var(--terminal-green); }
+.dossier-card.status-destruida::before { background: var(--blood-red); }
+
+.dossier-header {
+    background: #000;
+    padding: 15px 20px 15px 30px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dossier-header h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.dossier-header .badge-tipo {
+    background: var(--steel-gray);
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+}
+
+.dossier-body {
+    padding: 20px 20px 20px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dossier-info-group {
+    margin-bottom: 15px;
+}
+
+.dossier-info-group label {
+    display: block;
+    color: var(--steel-gray);
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.dossier-info-group p {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.dossier-relations {
+    grid-column: span 2;
+    display: flex;
+    gap: 20px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.relation-box {
+    flex: 1;
+}
+
+.relation-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 2px;
+    font-size: 0.8rem;
+    border: 1px solid;
+}
+
+.tag-ally {
+    border-color: var(--terminal-green);
+    color: var(--terminal-green);
+    background: rgba(0, 255, 65, 0.1);
+}
+
+.tag-enemy {
+    border-color: var(--blood-red);
+    color: var(--blood-red);
+    background: rgba(218, 0, 0, 0.1);
+}
